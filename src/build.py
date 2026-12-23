@@ -24,7 +24,7 @@ OUT = os.environ.get('OUT', os.path.dirname(SRC))
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 URL = (args[0] if args else 'https://ivandzhoy.github.io/reginox-site').rstrip('/') + '/'
 INDEX = URL.startswith('https://reginox-ns.ru')  # поисковикам открыт только рабочий домен
-VER = '27'
+VER = '28'
 NB = '\u00a0'
 
 
