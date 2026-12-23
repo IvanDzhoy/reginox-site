@@ -24,7 +24,7 @@ OUT = os.environ.get('OUT', os.path.dirname(SRC))
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 URL = (args[0] if args else 'https://ivandzhoy.github.io/reginox-site').rstrip('/') + '/'
 INDEX = URL.startswith('https://reginox-ns.ru')  # поисковикам открыт только рабочий домен
-VER = '25'
+VER = '26'
 NB = '\u00a0'
 
 
@@ -77,12 +77,12 @@ def faq(body):
     return {'@type': 'FAQPage', 'mainEntity': out}
 
 
-def doc(file, title, desc, body, css, js, ld, og=None, cls='', intro=False, scripts='', preload='', index=True):
+def doc(file, title, desc, body, css, js, ld, og=None, cls='', intro=False, scripts='', preload=''):
     e = lambda s: H.escape(s, quote=True)  # noqa: E731
     page = URL + ('' if file == 'index.html' else file)
     head = ['<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
             '<title>%s</title>' % e(title), '<meta name="description" content="%s">' % e(desc)]
-    if not INDEX or not index:
+    if not INDEX:
         head.append('<meta name="robots" content="noindex, nofollow">')
     head += ['<link rel="canonical" href="%s">' % page, '<meta name="theme-color" content="%s">' % ('#190E1F' if intro else '#F1EEEA'), '<meta name="format-detection" content="telephone=no">',
              '<link rel="icon" href="icon.svg" type="image/svg+xml">', '<link rel="icon" href="icon-32.png" sizes="32x32">', '<link rel="apple-touch-icon" href="icon-180.png">',
@@ -92,7 +92,7 @@ def doc(file, title, desc, body, css, js, ld, og=None, cls='', intro=False, scri
              '<meta property="og:locale" content="ru_RU">', '<meta name="twitter:card" content="summary_large_image">']
     head += ['<link rel="preload" href="%s.woff2" as="font" type="font/woff2" crossorigin>' % f for f in ('onest-cyr', 'onest-lat', 'jbmono-cyr')]
     head.append(preload)
-    head += ['<style>%s</style>' % css, '<noscript><style>.hero *,.card,.cb>*,.lbR{opacity:1!important;transform:none!important}.intro,.buybar,.menu-b,.vgate{display:none!important}#vbody[hidden]{display:block!important}.fin{opacity:1!important}html.intro-on .top{opacity:1!important}</style></noscript>',
+    head += ['<style>%s</style>' % css, '<noscript><style>.hero *,.card,.cb>*,.lbR{opacity:1!important;transform:none!important}.intro,.buybar,.menu-b,.xpb i,.vf{display:none!important}.xpf{grid-template-rows:1fr!important;opacity:1!important;visibility:visible!important}.fin{opacity:1!important}html.intro-on .top{opacity:1!important}</style></noscript>',
              '<script type="application/ld+json">%s</script>' % json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False, separators=(',', ':'))]
     t = '<!DOCTYPE html>\n<html lang="ru"%s>\n<head>\n%s\n</head>\n<body%s>\n%s\n%s<script>%s</script>\n</body>\n</html>\n' % (
         ' class="intro-on"' if intro else '', '\n'.join(x for x in head if x), cls, typo(body), scripts, js)
@@ -109,13 +109,13 @@ def main():
     v = vet.load(DRAFT)
     chrome.VET = bool(v)
     # главная
-    sec = rd('main.html').replace('<!--VET-->', vet.teaser(v) if v else '')
+    sec = rd('main.html').replace('<!--VET-->', vet.main_block(v) if v else '')
     body = '\n'.join([header(''), sec, footer(''), buybar('#gde-kupit'), menu(''), COOKIE, '<div class="toast" id="toast" role="status" aria-live="polite"></div>'])
     hero = rd('js/hero.js').replace('/*SCENE*/', rd('data/scene.json')).replace('/*WM*/', rd('data/wordmark.json'))
     js = minify(wrap(common + hero + rd('js/main.js')), 'js')
     if DEBUG:
         js += '\nwindow.__rgx = { dbg, get q() { return q; }, get qi() { return qi; }, get mode() { return mode; }, setFlowT(ms) { dbg.flowT = ms; settled = false; wake(); }, setIntro(te, qv) { dbg.te = te; dbg.qi = qv; settled = false; wake(); } };'
-    css = minify(base + rd('css/hero.css') + shared + rd('css/main.css'), 'css')
+    css = minify(base + rd('css/hero.css') + shared + rd('css/main.css') + (rd('css/vetcards.css') if v else ''), 'css')
     n = {'index.html': doc('index.html', 'Регинокс - секретом стволовых клеток в уходе за животными',
                            'Гели и капли с секретомом мезенхимальных стволовых клеток для кошек и собак, средства для копыт и вымени. Официальные магазины на Ozon и Wildberries.',
                            body, css, js, [ORG, {'@type': 'WebSite', 'name': 'REGINOX', 'url': URL, 'inLanguage': 'ru', 'publisher': {'@id': ORG['@id']}}, faq(sec)],
@@ -125,19 +125,19 @@ def main():
     for k, d in PAGES.items():
         crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Главная', 'item': URL}, {'@type': 'ListItem', 'position': 2, 'name': 'Линейка', 'item': URL + '#liniya'},
                                                                 {'@type': 'ListItem', 'position': 3, 'name': d['name']}]}
-        n[k + '.html'] = doc(k + '.html', d['title'], d['desc'], page_body(k), css, js, [ORG, crumbs], cls=' class="pp-body"')
+        n[k + '.html'] = doc(k + '.html', d['title'], d['desc'], page_body(k, vet.product_link(v, k) if v else ''), css, js, [ORG, crumbs], cls=' class="pp-body"')
     # документы
     css = minify(base + shared + rd('css/page.css') + rd('css/docs.css'), 'css')
     for k, d in DOCS.items():
         n[k + '.html'] = doc(k + '.html', d['title'], d['desc'], legal_body(k), css, js, [ORG], cls=' class="pp-body"')
-    # раздел для врачей: поисковикам закрыт, он для специалистов
+    # мнения врачей
     if v:
-        css = minify(base + shared + rd('css/page.css') + rd('css/vet.css'), 'css')
-        n['vracham.html'] = doc('vracham.html', 'Ветеринарным врачам - Регинокс', 'Мнения ветеринарных врачей о средствах Регинокс и случаи из практики.', vet.vet_body(v), css, js, [ORG], cls=' class="pp-body"', index=False)
+        css = minify(base + shared + rd('css/page.css') + rd('css/vetcards.css') + rd('css/vet.css'), 'css')
+        n['vrachi.html'] = doc('vrachi.html', 'Мнения ветеринарных врачей о средствах Регинокс', 'Ветеринарные врачи рассказывают, как пользуются Регинокс в своей практике. Отзывы и случаи с фото по дням.', vet.vet_body(v), css, js, [ORG], cls=' class="pp-body"')
         for f in vet.files(v):
             shutil.copy(os.path.join(v['img'], f), OUT)
-    elif os.path.exists(os.path.join(OUT, 'vracham.html')):
-        os.remove(os.path.join(OUT, 'vracham.html'))
+    elif os.path.exists(os.path.join(OUT, 'vrachi.html')):
+        os.remove(os.path.join(OUT, 'vrachi.html'))
     open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\n' + ('Allow: /\n' if INDEX else 'Disallow: /\n'))
     print({k: round(v / 1024, 1) for k, v in n.items()}, 'КБ')
 

@@ -1,4 +1,4 @@
-/* Страницы средств, документы и раздел для врачей. */
+/* Страницы средств, документы и мнения врачей. */
 if (mq.matches) root.classList.add('still');
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
@@ -42,15 +42,28 @@ addEventListener('resize', () => { clearTimeout(pR); pR = setTimeout(place, 120)
 place(); upPage(); document.fonts.ready.then(place);
 if (!store.get(CK, null)) setTimeout(() => ck.classList.add('on'), 1500);
 
-/* раздел для врачей: открывается после подтверждения, выбор запоминается в браузере */
+/* мнения врачей: выбор средства и "Показать еще". Средство есть в адресе (#dental), чтобы на него можно было дать ссылку */
 (function () {
-  const gate = $('#vgate'), body = $('#vbody'); if (!gate) return;
-  const open = jump => {
-    body.hidden = false; gate.hidden = true; $('#vsum').hidden = false;
-    if (jump) { const h = $('h2', body); h.tabIndex = -1; h.focus({ preventScroll: true }); scrollTo({ top: body.getBoundingClientRect().top + scrollY - topEl.offsetHeight, behavior: mq.matches ? 'auto' : 'smooth' }); }
-  };
-  if (store.get('rgx-vet', null) === '1') open(false);
-  $('#vyes').addEventListener('click', () => { store.set('rgx-vet', '1'); open(true); goal('vet_open'); });
+  const chips = $$('.vf button'), lists = $$('[data-list]').map(el => ({ el, items: [...el.children], more: $('[data-more="' + el.dataset.list + '"]') }));
+  if (!lists.length) return;
+  let f = '';
+  lists.forEach(l => { l.first = l.more ? +l.more.dataset.first : 1e9; l.n = l.first; });
+  function show(focusFrom) {
+    let total = 0;
+    lists.forEach(l => {
+      const fit = l.items.filter(x => !f || x.dataset.p.split(' ').includes(f)); total += fit.length;
+      l.items.forEach(x => { x.hidden = fit.indexOf(x) < 0 || fit.indexOf(x) >= l.n; if (!x.hidden) x.classList.add('in'); });
+      const rest = fit.length - l.n; l.el.closest('section').hidden = !fit.length;
+      if (l.more) { l.more.hidden = rest <= 0; l.more.textContent = 'Показать еще ' + Math.min(rest, 6); }
+      if (focusFrom === l) { const b = $('.xpb', fit[l.n - 6 < 0 ? 0 : l.n - 6] || fit[0]); if (b) b.focus({ preventScroll: true }); }
+    });
+    chips.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    return total;
+  }
+  function pick(k, say) { f = k; lists.forEach(l => { l.n = l.first; }); const n = show(); if (say) $('#vstat').textContent = 'Показано: ' + n; }
+  chips.forEach(b => b.addEventListener('click', () => { pick(b.dataset.f, true); history.replaceState(null, '', b.dataset.f ? '#' + b.dataset.f : location.pathname + location.search); goal('vet_filter_' + (b.dataset.f || 'all')); }));
+  lists.forEach(l => { if (l.more) l.more.addEventListener('click', () => { l.n += 6; show(l); }); });
+  const h = location.hash.slice(1); pick(chips.some(b => b.dataset.f && b.dataset.f === h) ? h : '', false);
 })();
 /* документ: подсветка раздела в содержании */
 (function () {

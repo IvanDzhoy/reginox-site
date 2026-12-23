@@ -98,7 +98,7 @@ def store_tile(name, href, rate, cnt, g):
             '<span class="sa">%s<span class="sx" aria-hidden="true">%s</span></span></a>' % (href, g, name, sa, ARR))
 
 
-def page_body(key):
+def page_body(key, vlink=''):
     d = PAGES[key]
     if d.get('farm'):
         buy = ('<div class="psoon pfarm" id="kupit"><p class="eye">Для хозяйств</p><p>Поставляем через партнеров и напрямую. Предлагаем пилот на двух средствах, '
@@ -139,7 +139,7 @@ def page_body(key):
       <h1 class="ph1 split">%(name)s</h1>
       <p class="psub" data-rv>%(sub1)s <span>%(sub2)s</span></p>
       <p class="pdesc" data-rv style="--d:.08s">%(about)s</p>
-      <div data-rv style="--d:.16s">%(buy)s</div>
+      <div data-rv style="--d:.16s">%(buy)s%(vlink)s</div>
     </div>
   </section>
   </div>
@@ -170,5 +170,5 @@ def page_body(key):
 %(bar)s
 %(menu)s
 %(cookie)s
-<div class="toast" id="toast" role="status" aria-live="polite"></div>''' % dict(d, key=key, row=back_row('index.html#liniya', [('index.html#liniya', 'Линейка'), '<span class="cl">%s </span>%s' % (first, last)]), header=header('index.html'), menu=menu('index.html'), footer=footer('index.html'),
+<div class="toast" id="toast" role="status" aria-live="polite"></div>''' % dict(d, key=key, vlink=vlink, row=back_row('index.html#liniya', [('index.html#liniya', 'Линейка'), '<span class="cl">%s </span>%s' % (first, last)]), header=header('index.html'), menu=menu('index.html'), footer=footer('index.html'),
                   cookie=COOKIE, buy=buy, comps=comps, others=others, flag=flag, bar=bar, imp=imp, howl=howl, first=first, last=last, sub1=sub1, sub2=sub2)

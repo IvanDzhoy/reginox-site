@@ -31,7 +31,7 @@ function openMenu() { root.classList.add('menu-open'); menuB.setAttribute('aria-
 function closeMenu() { if (!root.classList.contains('menu-open')) return; root.classList.remove('menu-open'); menuB.setAttribute('aria-expanded', 'false'); menuB.textContent = 'Меню'; mnav.inert = true; behind().forEach(e => { e.inert = false; }); }
 menuB.addEventListener('click', () => root.classList.contains('menu-open') ? closeMenu() : openMenu());
 addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { closeMenu(); menuB.focus(); } });
-matchMedia('(min-width:1200px)').addEventListener('change', closeMenu);
+matchMedia('(min-width:1260px)').addEventListener('change', closeMenu);
 $$('a', mnav).forEach(a => a.addEventListener('click', closeMenu));
 
 /* заголовки по словам и появление блоков при прокрутке */
@@ -88,6 +88,18 @@ bokehBg($('.ft'), $('.ft-bgc'));
     place(); s.style.animationDelay = (i * 4 + Math.random() * 4).toFixed(2) + 's'; s.addEventListener('animationiteration', place); b.appendChild(s);
   }
 })();
+
+/* раскрытие карточек: отзывы врачей, случаи из практики */
+$$('.xpb').forEach(b => b.addEventListener('click', () => {
+  const c = b.closest('.xp'), open = !c.classList.contains('open'), t = $('[data-o]', b);
+  c.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); if (t) t.textContent = open ? t.dataset.o : t.dataset.c;
+  // длинный текст свернули снизу: возвращаем к началу карточки
+  const top = c.getBoundingClientRect().top - topEl.offsetHeight - 16; if (!open && top < 0) scrollTo({ top: scrollY + top, behavior: mq.matches ? 'auto' : 'smooth' });
+  if (open) goal(c.classList.contains('vc') ? 'vet_case_open' : 'vet_review_open');
+}));
+
+// свернутая карточка отзыва открывается нажатием в любом месте
+$$('.vr.xp').forEach(c => c.addEventListener('click', e => { const b = $('.xpb', c); if (b && !c.classList.contains('open') && !e.target.closest('.xpb') && !String(getSelection())) b.click(); }));
 
 /* подвал: год, правовая информация по сноске, документы */
 $$('[data-year]').forEach(e => { e.textContent = Math.max(2026, new Date().getFullYear()); });

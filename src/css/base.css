@@ -27,7 +27,8 @@ a{color:inherit}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .buybar{display:none}
 /* ноутбук и планшет: разделы в меню, в шапке остаются кнопки */
-@media (max-width:1199px){.nav{margin-left:auto}.nav a:not(.btn){display:none}.nav{gap:10px}.menu-b{display:inline-flex}.top{gap:10px}}
+@media (min-width:1260px) and (max-width:1359px){.nav{gap:18px}}
+@media (max-width:1259px){.nav{margin-left:auto}.nav a:not(.btn){display:none}.nav{gap:10px}.menu-b{display:inline-flex}.top{gap:10px}}
 .logo svg{display:block;height:17px;width:auto;color:var(--purple)}
 .nw{white-space:nowrap}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

@@ -11,12 +11,12 @@ LOGO = '<svg viewBox="%s" aria-hidden="true"><g id="wm" fill="currentColor">%s</
 LOGO_USE = '<svg viewBox="%s" aria-hidden="true"><use href="#wm"/></svg>' % LOGO_VB
 
 
-VET = False  # раздел для врачей: включает сборка, когда есть согласованные отзывы или случаи
+VET = False  # мнения врачей: включает сборка, когда есть согласованные отзывы или случаи
 
 
 def nav_links(p):
     return [('Линейка', p + '#liniya'), ('Как это работает', p + '#tehnologiya'), ('Как применять', p + '#primenenie')] + (
-        [('Врачам', 'vracham.html')] if VET else []) + [('О нас', p + '#o-nas'), ('Вопросы', p + '#voprosy')]
+        [('Мнения врачей', 'vrachi.html' if p else '#vrachi')] if VET else []) + [('О нас', p + '#o-nas'), ('Вопросы', p + '#voprosy')]
 
 
 def back_row(href, crumbs, any_page=False):

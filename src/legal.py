@@ -77,7 +77,7 @@ POLICY = [
 <p>Cookie и похожие записи хранятся в вашем браузере.</p>
 <div class="lgt" role="table" aria-label="Файлы cookie">
 <div role="row"><b role="columnheader">Что</b><b role="columnheader">Зачем</b><b role="columnheader">Срок</b></div>
-<div role="row"><span role="cell">Настройки сайта: выбор в сообщении о cookie, место на странице, вход в раздел для врачей</span><span role="cell">Сайт помнит ваш выбор. Работают всегда</span><span role="cell">Пока не очистите браузер</span></div>
+<div role="row"><span role="cell">Настройки сайта: выбор в сообщении о cookie, место на странице</span><span role="cell">Сайт помнит ваш выбор. Работают всегда</span><span role="cell">Пока не очистите браузер</span></div>
 <div role="row"><span role="cell">Защитные cookie платформы Tilda</span><span role="cell">Отсекают атаки на сайт. Работают всегда</span><span role="cell">До 1 года</span></div>
 <div role="row"><span role="cell">Яндекс Метрика: _ym_uid, _ym_d, _ym_isad и другие</span><span role="cell">Статистика посещений. Только если вы нажали «Принять»</span><span role="cell">До 1 года</span></div>
 </div>
