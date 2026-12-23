@@ -1,0 +1,35 @@
+/* шрифты лежат рядом с сайтом: Onest и JetBrains Mono, лицензия OFL (fonts-OFL.txt) */
+@font-face{font-family:Onest;font-weight:400 700;font-display:swap;src:url(onest-cyr.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Onest;font-weight:400 700;font-display:swap;src:url(onest-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2122,U+2192}
+@font-face{font-family:"JetBrains Mono";font-weight:400 600;font-display:swap;src:url(jbmono-cyr.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:"JetBrains Mono";font-weight:400 600;font-display:swap;src:url(jbmono-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2122,U+2192}
+/* запасной шрифт подогнан по ширине, чтобы текст не прыгал, пока грузится Onest */
+@font-face{font-family:"Onest fallback";src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:103.4%;ascent-override:93.8%;descent-override:29.5%;line-gap-override:0%}
+:root{--bg:#F1EEEA;--bg2:#E5E0DA;--card:#FAF9F7;--vr:241,238,234;--stage:#DCC8C3;--ink:#24132B;--muted:#62546C;--purple:#5B2A79;--lime:#8CC63F;--line:rgba(36,19,43,.12);--g:clamp(18px,4.4vw,64px);--hh:72px;--L:2;--fd:Onest,"Onest fallback",system-ui,sans-serif;--ft:var(--fd);--fm:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--h1w:500;--h1t:-.03em;--h1:clamp(40px,4vw,64px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light;-webkit-tap-highlight-color:rgba(91,42,121,.1)}
+::selection{background:#D9C6E8;color:var(--ink)}
+section[id]{scroll-margin-top:var(--hh)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ft);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{position:fixed;z-index:20;left:0;right:0;top:0;height:var(--hh);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--g);transition:background .3s}
+.top.solid{background:rgba(var(--vr),.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font:700 19px/1 var(--ft);letter-spacing:.06em;color:var(--purple);text-decoration:none}
+.nav{display:flex;align-items:center;gap:24px;font-size:15px;font-weight:500}
+.nav a:not(.btn){text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 24px;border-radius:12px;font:600 15px/1 var(--ft);text-decoration:none;cursor:pointer;border:1.5px solid transparent;white-space:nowrap}
+.btn.p{background:var(--purple);color:#fff}
+.btn.s{background:rgba(255,255,255,.55);border-color:rgba(36,19,43,.22);color:var(--ink)}
+.btn.sm{min-height:40px;padding:11px 18px;font-size:14px}
+.menu-b{display:none}
+.eye{margin:0 0 22px}
+.toast{position:fixed;z-index:40;left:50%;bottom:28px;transform:translate(-50%,20px);padding:12px 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.buybar{display:none}
+/* ноутбук и планшет: разделы в меню, в шапке остаются кнопки */
+@media (max-width:1199px){.nav{margin-left:auto}.nav a:not(.btn){display:none}.nav{gap:10px}.menu-b{display:inline-flex}.top{gap:10px}}
+.logo svg{display:block;height:17px;width:auto;color:var(--purple)}
+.nw{white-space:nowrap}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;z-index:60;left:16px;top:12px;padding:12px 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transform:translateY(-80px)}
+.skip:focus{transform:none}
