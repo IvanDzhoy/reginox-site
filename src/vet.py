@@ -1,6 +1,6 @@
 """Мнения врачей: блок на главной, страница vrachi.html, ссылки со страниц средств.
 Отзывы и случаи лежат в папке из переменной VET (файл vet.json и папка img), не в этом репозитории: в них имена и фото людей.
-На открытый сайт попадают только записи с "ok": true (есть письменное согласие). С ключом --draft показываются все.
+На открытый сайт попадают записи с "ok": true (есть письменное согласие) или с заполненным "pub" (кто и когда решил опубликовать до согласия). С ключом --draft показываются все.
 
 Чтобы сайт не разрастался:
 - на главной только отзывы с "main": true, не больше трех;
@@ -27,7 +27,7 @@ def load(draft):
         return None
     v = json.load(open(os.path.join(d, 'vet.json'), encoding='utf-8'))
     for k in ('reviews', 'cases'):
-        v[k] = [r for r in v[k] if draft or r.get('ok') is True]
+        v[k] = [r for r in v[k] if draft or r.get('ok') is True or r.get('pub')]
     for r in v['reviews']:
         assert r['short'] in ' '.join(r['text']), 'фразы из превью нет в отзыве: ' + r['name']
     v['img'] = os.path.join(d, 'img')
