@@ -152,3 +152,6 @@ html.still .ft-made b .spk{display:none}
 /* фон подвала - мягкие частицы, как на стартовом экране */
 .ft-bgc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .ft>*:not(.ft-bgc){position:relative;z-index:1}
+/* меню на невысоких экранах: пункты плотнее, чтобы "Где купить" была видна сразу */
+@media (max-height:880px){.mnav .ml a{padding-top:9px;padding-bottom:9px;font-size:26px}}
+@media (max-height:720px){.mnav{padding-top:calc(var(--hh) + 6px);padding-bottom:16px}.mnav .ml a{padding-top:7px;padding-bottom:7px;font-size:23px}.mnav .mb{margin-top:14px}.mnav .mc{margin-top:12px}}

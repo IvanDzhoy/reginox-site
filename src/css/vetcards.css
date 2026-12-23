@@ -10,8 +10,17 @@
 .vr blockquote{margin:0;padding:12px 0 20px;font-size:17.5px;line-height:1.52;color:var(--ink);text-wrap:pretty}
 .vr figcaption b{display:block;font-size:16px;font-weight:600}
 .vr figcaption span{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--muted)}
-/* карточки в ряду одной высоты: место под 4 строки цитаты и 2 строки должности */
-@media (min-width:1000px){.vr:not(.vlead) blockquote{min-height:calc(4 * 1.52em + 32px)}.vr:not(.vlead) figcaption span{min-height:2.9em}}
+/* карточки в ряду одной высоты: цитата занимает свободное место, имя и кнопка стоят на одной линии.
+   Пока открыта хотя бы одна, остальные держат свою высоту (min-height ставит common.js) и не растягиваются за ней */
+@media (min-width:761px){
+ .vrs:not(:has(.vr.open)){align-items:stretch}
+ .vr:not(.vlead) .vrb{align-self:stretch}
+ .vr:not(.vlead) .xpw{flex:1 0 auto}
+ .vm .vr{grid-template-rows:auto 1fr}
+}
+/* метка докладчика конгресса под должностью */
+.vtalk{display:flex;align-items:center;gap:8px;margin-top:8px;font-style:normal;font-size:14px;line-height:1.4;font-weight:500;color:var(--purple)}
+.vtalk::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--lime)}
 .rnote{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
 /* раскрытие: высота меняется плавно, скрытый текст не читается вслух */
 .xpw{width:100%}
@@ -42,7 +51,6 @@
 .vmore .btn{flex:none}
 html.still .xps,html.still .xpf{transition:none}
 @media (max-width:1100px) and (min-width:761px){.vm .vrb{padding:18px 18px 18px}.vm .vr blockquote{font-size:16px}}
-@media (max-width:999px) and (min-width:761px){.vm:not(:has(.open)){align-items:stretch}.vm .vr{grid-template-rows:auto 1fr}.vm .vrb .xpb{margin-top:auto}.vm .vr figcaption{margin-bottom:16px}}
 @media (max-width:760px){
  .vrs,.vm{grid-template-columns:minmax(0,1fr);gap:12px}
  .vr,.vm .vr{grid-template-columns:76px minmax(0,1fr);gap:14px 16px;padding:18px;border-radius:22px;overflow:visible}

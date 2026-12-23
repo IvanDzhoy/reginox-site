@@ -42,7 +42,7 @@ def header(p, skip='kupit'):
 
 def menu(p):
     ls = nav_links(p)
-    ls = ls[:3] + [('Отзывы', p + '#otzyvy')] + ls[3:]
+    ls = ls[:3] + [('Отзывы', p + '#otzyvy')] + ls[3:-2] + [('Конгресс', p + '#kongress')] + ls[-2:]
     links = ''.join('<a href="%s">%s</a>' % (h, t) for t, h in ls)
     return ('<div class="mnav" id="mnav">\n  <nav class="ml" aria-label="Меню">%s</nav>\n'
             '  <div class="mb"><a class="btn p" href="%s#gde-kupit">Где купить</a><a class="btn s" href="%s#partnery">Клиникам и партнерам</a></div>\n'
@@ -74,11 +74,11 @@ def footer(p):
       </ul>
     </details>
     <div class="ft-bot">
-      <nav aria-label="Документы"><a href="politika.html">Политика обработки персональных данных</a><a href="soglasie.html">Согласие на обработку персональных данных</a><a href="#" data-ck>Настройки cookie</a></nav>
+      <nav aria-label="Конгресс и документы"><a href="%s#kongress">Конгресс ANIMALSTEM</a><a href="politika.html">Политика обработки персональных данных</a><a href="soglasie.html">Согласие на обработку персональных данных</a><a href="#" data-ck>Настройки cookie</a></nav>
       <div class="ft-end"><span>© <span data-year>2026</span> ООО «Стэм Реновацио»</span><a class="ft-made" href="mailto:cellar.design@proton.me" aria-label="design by CELLAR, написать студии: cellar.design@proton.me"><i>design by</i> <b>CELLAR</b></a></div>
     </div>
   </div>
-</footer>''' % (home, LOGO_USE)
+</footer>''' % (home, LOGO_USE, p)
 
 
 COOKIE = ('<div class="ck" id="ck" role="region" aria-label="Файлы cookie"><p>Мы используем файлы cookie и Яндекс Метрику, чтобы сайт работал '

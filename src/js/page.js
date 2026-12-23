@@ -57,7 +57,7 @@ if (!store.get(CK, null)) setTimeout(() => ck.classList.add('on'), 1500);
       if (l.more) { l.more.hidden = rest <= 0; l.more.textContent = 'Показать еще ' + Math.min(rest, 6); }
       if (focusFrom === l) { const b = $('.xpb', fit[l.n - 6 < 0 ? 0 : l.n - 6] || fit[0]); if (b) b.focus({ preventScroll: true }); }
     });
-    chips.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    chips.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f))); freeCards();
     return total;
   }
   function pick(k, say) { f = k; lists.forEach(l => { l.n = l.first; }); const n = show(); if (say) $('#vstat').textContent = 'Показано: ' + n; }

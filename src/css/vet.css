@@ -104,3 +104,5 @@
  .vcs li+li::before{left:66px;right:auto;top:-18px;width:1px;height:18px}
  .vsc{padding:26px 20px 12px;border-radius:24px;gap:22px}
 }
+.vkg{margin:22px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.vkg a{color:var(--purple)}

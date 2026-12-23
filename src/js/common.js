@@ -92,11 +92,23 @@ bokehBg($('.ft'), $('.ft-bgc'));
 /* раскрытие карточек: отзывы врачей, случаи из практики */
 $$('.xpb').forEach(b => b.addEventListener('click', () => {
   const c = b.closest('.xp'), open = !c.classList.contains('open'), t = $('[data-o]', b);
+  // соседи держат свою высоту, пока одна открыта
+  if (open && c.matches('.vr')) $$('.vr', c.parentNode).forEach(o => { if (!o.style.minHeight && o.offsetHeight) o.style.minHeight = o.offsetHeight + 'px'; });
   c.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); if (t) t.textContent = open ? t.dataset.o : t.dataset.c;
   // длинный текст свернули снизу: возвращаем к началу карточки
   const top = c.getBoundingClientRect().top - topEl.offsetHeight - 16; if (!open && top < 0) scrollTo({ top: scrollY + top, behavior: mq.matches ? 'auto' : 'smooth' });
   if (open) goal(c.classList.contains('vc') ? 'vet_case_open' : 'vet_review_open');
 }));
+
+// карточки отзывов в одном ряду: подписи одной высоты, чтобы имена и кнопки стояли на одной линии. Ширина окна изменилась - считаем заново
+function freeCards() {
+  const cs = $$('.vr:not(.vlead)').map(c => ({ c, cap: $('figcaption', c) })); if (!cs.length) return;
+  $$('.vr').forEach(c => { c.style.minHeight = ''; }); cs.forEach(o => { o.cap.style.minHeight = ''; });
+  const rows = {}; cs.forEach(o => { o.h = o.cap.offsetHeight; const y = o.c.offsetTop; if (o.c.offsetHeight) (rows[y] = rows[y] || []).push(o); });
+  Object.values(rows).forEach(r => { if (r.length < 2) return; const h = Math.max(...r.map(o => o.h)); r.forEach(o => { o.cap.style.minHeight = h + 'px'; }); });
+}
+let cardW = innerWidth; addEventListener('resize', () => { if (innerWidth !== cardW) { cardW = innerWidth; freeCards(); } });
+freeCards(); if (document.fonts) document.fonts.ready.then(freeCards);
 
 // свернутая карточка отзыва открывается нажатием в любом месте
 $$('.vr.xp').forEach(c => c.addEventListener('click', e => { const b = $('.xpb', c); if (b && !c.classList.contains('open') && !e.target.closest('.xpb') && !String(getSelection())) b.click(); }));

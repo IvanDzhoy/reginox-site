@@ -38,16 +38,9 @@ def files(v):
     return [r['img'] for r in v['reviews']] + [s[1] for c in v['cases'] for s in c['steps']]
 
 
-def plural(n, one, few, many):
-    n10, n100 = n % 10, n % 100
-    return '%d %s' % (n, one if n10 == 1 and n100 != 11 else few if 2 <= n10 <= 4 and not 12 <= n100 <= 14 else many)
-
-
-def count(v, key=None, short=False):
-    """5 отзывов и 1 случай; key - только по одному средству."""
-    r = len([x for x in v['reviews'] if not key or key in x['p']])
-    c = len([x for x in v['cases'] if not key or key == x['p']])
-    return ' и '.join(([plural(r, 'отзыв', 'отзыва', 'отзывов')] if r else []) + ([plural(c, 'случай', 'случая', 'случаев') + ('' if short else ' из практики')] if c else []))
+def kinds(v, key=None):
+    """Что есть в разделе: "отзывы и случаи". Без чисел, чтобы ссылка не устаревала; key - только по одному средству."""
+    return ' и '.join((['отзывы'] if any(not key or key in x['p'] for x in v['reviews']) else []) + (['случаи'] if any(not key or key == x['p'] for x in v['cases']) else []))
 
 
 def about(r):
@@ -63,7 +56,7 @@ def review(r, i, lead=False, pre='r'):
     body = '<div class="xpw"><blockquote>«%s»</blockquote></div>' % r['short'] if one else (
         '<div class="xpw"><div class="xps"><div><blockquote>«%s»</blockquote></div></div><div class="xpf" id="%s%d"><div>%s</div></div></div>' % (r['short'], pre, i, full))
     return ('<figure class="vr xp%s" data-p="%s" data-rv style="--d:%.2fs"><img src="%s" alt="%s" width="%d" height="%d" loading="lazy"><div class="vrb"><span class="vfor">%s</span>%s'
-            '<figcaption><b>%s</b><span>%s</span></figcaption>%s</div></figure>' % (' vlead' if lead else '', ' '.join(r['p']), (i % 3) * .08, r['img'], r['alt'], w, h, about(r), body, r['name'], r['role'], btn))
+            '<figcaption><b>%s</b><span>%s</span>%s</figcaption>%s</div></figure>' % (' vlead' if lead else '', ' '.join(r['p']), (i % 3) * .08, r['img'], r['alt'], w, h, about(r), body, r['name'], r['role'], '<em class="vtalk">Докладчик %s</em>' % r['talk'] if r.get('talk') else '', btn))
 
 
 def main_block(v):
@@ -71,13 +64,13 @@ def main_block(v):
     if not top:
         return ''
     return ('<section class="sec vmain" id="vrachi">\n  <div class="wrap">\n    <div class="sh"><p class="eye">Мнения врачей</p><h2 class="h2 split">Слово врачам</h2>'
-            '<p class="lead" data-rv>Ветеринарные врачи рассказывают, как пользуются Регинокс в своей практике.</p></div>\n    <div class="vrs vm">%s</div>\n'
-            '    <div class="vmore"><p class="rnote">%s</p><a class="btn s" href="vrachi.html" data-goal="vet_all">Смотреть все: %s</a></div>\n  </div>\n</section>\n'
-            % (''.join(review(r, i) for i, r in enumerate(top)), NOTE, count(v, short=True)))
+            '<p class="lead" data-rv>Ветеринарные врачи рассказывают, как пользуются Регинокс в своей практике. %s постоянно пополняются.</p></div>\n    <div class="vrs vm">%s</div>\n'
+            '    <div class="vmore"><p class="rnote">%s</p><a class="btn s" href="vrachi.html" data-goal="vet_all">Смотреть все %s</a></div>\n  </div>\n</section>\n'
+            % (kinds(v).capitalize(), ''.join(review(r, i) for i, r in enumerate(top)), NOTE, kinds(v)))
 
 
 def product_link(v, key):
-    n = count(v, key, True) if v and key in NAMES else ''
+    n = kinds(v, key) if v and key in NAMES else ''
     return '<a class="lnk vlnk" href="vrachi.html#%s" data-goal="vet_%s">Мнения врачей: %s<span class="mi" aria-hidden="true">%s</span></a>' % (key, key, n, ARR) if n else ''
 
 
@@ -113,7 +106,7 @@ def vet_body(v):
   %(row)s
   <section class="vhero wrap">
     <div><p class="eye">Мнения врачей</p><h1 class="ph1 split">Слово врачам</h1></div>
-    <div><p class="psub">Ветеринарные врачи рассказывают, как пользуются Регинокс в своей практике.</p>%(chips)s</div>
+    <div><p class="psub">Ветеринарные врачи рассказывают, как пользуются Регинокс в своей практике. %(kinds)s постоянно пополняются.</p>%(chips)s</div>
   </section>
   </div>
   <p class="vh" id="vstat" role="status"></p>
@@ -121,7 +114,8 @@ def vet_body(v):
   %(cases)s
   <section class="sec vsend" id="prislat"><div class="wrap"><div class="vsc" data-rv>
     <div><p class="eye">Ветеринарным врачам</p><h2 class="h2">Расскажите о своем опыте</h2><p class="lead">Пришлите отзыв или случай из практики. Опубликуем под вашим именем и только с вашего письменного согласия.</p>
-      <div class="vga"><a class="btn p" href="%(mail)s" data-goal="vet_case">Написать на почту</a><a class="btn s" href="index.html#zayavka-clinic">Условия для клиник</a></div></div>
+      <div class="vga"><a class="btn p" href="%(mail)s" data-goal="vet_case">Написать на почту</a><a class="btn s" href="index.html#zayavka-clinic">Условия для клиник</a></div>
+      <p class="vkg">Опытом делимся и очно: на <a href="index.html#kongress" data-goal="vet_kongress">конгрессе ANIMALSTEM</a>.</p></div>
     <ol class="vsl"><li><b>О себе</b><span>Имя, должность, клиника, город и фотография</span></li><li><b>Об уходе</b><span>Какое средство, сколько раз в день, сколько дней. Что еще применяли в это время</span></li>
       <li><b>Фото по дням</b><span>До начала и дальше, с датами. Лучше с одного ракурса и при одном свете. Владельца животного не называем</span></li></ol>
   </div></div></section>
@@ -130,5 +124,5 @@ def vet_body(v):
 %(menu)s
 %(cookie)s
 <div class="toast" id="toast" role="status" aria-live="polite"></div>''' % dict(
-        header=header('index.html', 'main'), row=back_row('index.html#vrachi', ['Мнения врачей'], any_page=True), revs=revs, cases=cases, mail=MAILTO,
+        header=header('index.html', 'main'), kinds=kinds(v).capitalize(), row=back_row('index.html#vrachi', ['Мнения врачей'], any_page=True), revs=revs, cases=cases, mail=MAILTO,
         chips='<div class="vf" role="group" aria-label="Средство">%s</div>' % chips if chips else '', footer=footer('index.html'), menu=menu('index.html'), cookie=COOKIE)
