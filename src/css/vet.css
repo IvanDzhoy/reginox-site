@@ -1,0 +1,96 @@
+/* раздел для врачей */
+.vhero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,88px);align-items:end;padding:clamp(40px,5vw,76px) 0 clamp(56px,6vw,96px)}
+.vhero .eye{margin:0}
+.vhero .ph1{font-size:clamp(46px,6vw,92px)}
+.vhero .psub{max-width:29em;margin-top:22px}
+.vgate{padding:28px 30px 30px;border-radius:26px;background:var(--card);border:1px solid var(--line)}
+.vgate h2{margin:0;font-family:var(--fd);font-size:clamp(22px,1.8vw,26px);font-weight:500;line-height:1.18;letter-spacing:-.02em}
+.vgate p{margin:10px 0 0;font-size:16px;line-height:1.55;color:var(--muted)}
+.vga{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.vsum{padding-bottom:6px}
+.vsum p{margin:0;font-size:17px;line-height:1.5;color:var(--muted)}
+.vsum .vga{margin-top:16px}
+.vgate[hidden],.vsum[hidden]{display:none}
+.vfor{font:500 11.5px/1.3 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--purple)}
+.vet .sh{grid-template-columns:minmax(0,1fr)}
+/* отзывы: первый крупно, остальные по два */
+.vrev{border-top:1px solid var(--line)}
+.vrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.vr{display:grid;grid-template-columns:136px minmax(0,1fr);gap:24px;align-items:start;margin:0;padding:22px;border-radius:26px;background:var(--card);border:1px solid var(--line)}
+.vr img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:18px}
+.vr>div{display:flex;flex-direction:column;height:100%;padding:4px 6px 4px 0}
+.vr blockquote{margin:12px 0 22px;font-size:17.5px;line-height:1.55;color:var(--ink)}
+.vr figcaption{margin-top:auto}
+.vr figcaption b{display:block;font-size:16px;font-weight:600}
+.vr figcaption span{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.vlead{grid-column:1/-1;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(32px,5vw,84px);align-items:center;padding:0;border:0;background:none;margin-bottom:clamp(24px,3vw,44px)}
+.vlead img{aspect-ratio:4/5;max-width:470px;border-radius:32px}
+.vlead>div{height:auto;padding:0}
+.vlead blockquote{margin:24px 0 34px;font-family:var(--fd);font-size:clamp(25px,2.7vw,41px);font-weight:500;line-height:1.24;letter-spacing:-.022em;text-wrap:pretty}
+.vlead figcaption{margin:0}
+.vlead figcaption b{font-size:18px}
+.vlead figcaption span{font-size:16px}
+/* случаи: фото по дням в круглых окнах на одной линии */
+.vcase{position:relative;overflow:hidden;background:var(--dk);color:var(--on)}
+.vcase .hw-bgc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vcase>.wrap{position:relative;z-index:1}
+.vcase .h2{color:#fff}
+.vcase .vfor{color:var(--lime)}
+.vc{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(36px,5vw,84px);align-items:start;padding:clamp(36px,4vw,60px) 0;border-top:1px solid rgba(205,180,230,.18)}
+.vct h3{margin:14px 0 0;max-width:12em;font-family:var(--fd);font-size:clamp(25px,2.2vw,33px);font-weight:500;line-height:1.14;letter-spacing:-.02em;color:#fff}
+.vct dl{margin:26px 0 0;font-size:15.5px;line-height:1.5}
+.vct dl div{display:grid;grid-template-columns:106px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid rgba(205,180,230,.12)}
+.vct dt{color:var(--onm)}
+.vct dd{margin:0;color:var(--on)}
+.vcs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,30px);margin:0;padding:0;list-style:none;--d:min(100%,280px)}
+.vcs li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.vph{position:relative;display:block;width:100%;max-width:280px;aspect-ratio:1/1;border-radius:50%;padding:7px;border:1px solid rgba(205,180,230,.34)}
+.vph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.vcs li:last-child .vph{border-color:rgba(140,198,63,.65)}
+.vcs li+li::before{content:"";position:absolute;right:calc(50% + min(50%,140px));width:calc(100% - min(100%,280px) + clamp(16px,2vw,30px));top:min(50%,140px);height:1px;background:rgba(205,180,230,.4)}
+.vcs b{margin-top:18px;font:500 13px/1 var(--fm);letter-spacing:.06em;color:var(--lime)}
+.vcs li>span:last-child{margin-top:10px;max-width:17em;font-size:15.5px;line-height:1.45;color:var(--on)}
+.vnote{max-width:52em;margin:0;padding-top:30px;border-top:1px solid rgba(205,180,230,.18);font-size:14.5px;line-height:1.6;color:var(--onm)}
+/* прислать свой случай */
+.vsc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,104px);padding:clamp(28px,4vw,60px);border-radius:32px;background:var(--card);border:1px solid var(--line)}
+.vsc .eye{margin:0 0 20px}
+.vsc .lead{margin-top:20px}
+.vsl{display:grid;align-content:center;margin:0;padding:0;list-style:none}
+.vsl li{padding:18px 0;border-top:1px solid var(--line)}
+.vsl li:first-child{border-top:0}
+.vsl b{display:block;font-size:17px;font-weight:600}
+.vsl span{display:block;margin-top:4px;font-size:15.5px;line-height:1.5;color:var(--muted)}
+@media (max-width:1199px){
+ .vc{grid-template-columns:minmax(0,1fr);gap:36px}
+ .vct h3{max-width:none}
+}
+@media (max-width:999px){
+ .vhero,.vsc,.vrs{grid-template-columns:minmax(0,1fr)}
+ .vlead{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+}
+@media (max-width:760px){
+ .vhero{padding-top:30px;gap:30px}
+ .vhero .psub{margin-top:16px}
+ .vgate{padding:22px 20px 20px;border-radius:22px}
+ .vgate .btn,.vsc .btn{width:100%}
+ .vsum .btn{flex:1 1 auto;padding:13px 16px}
+ .vrs{gap:12px}
+ .vr{grid-template-columns:76px minmax(0,1fr);gap:16px;padding:18px;border-radius:22px}
+ .vr img{border-radius:14px}
+ .vr>div{padding:0;display:contents}
+ .vr .vfor{grid-column:2;align-self:center}
+ .vr blockquote,.vr figcaption{grid-column:1/-1;margin:0}
+ .vr blockquote{font-size:16.5px}
+ .vlead{grid-template-columns:minmax(0,1fr);gap:20px;padding:0;margin-bottom:20px}
+ .vlead img{max-width:none;aspect-ratio:1/1.08;border-radius:24px}
+ .vlead .vfor{grid-column:1}
+ .vlead blockquote{font-size:25px}
+ .vct dl div{grid-template-columns:92px minmax(0,1fr)}
+ .vcs{grid-template-columns:minmax(0,1fr);gap:18px}
+ .vcs li{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-areas:"p b" "p t";column-gap:18px;align-items:start;text-align:left}
+ .vph{grid-area:p;padding:5px}
+ .vcs b{grid-area:b;align-self:end;margin:0}
+ .vcs li>span:last-child{grid-area:t;margin-top:8px}
+ .vcs li+li::before{left:66px;right:auto;top:-18px;width:1px;height:18px}
+ .vsc{padding:26px 20px 12px;border-radius:24px;gap:22px}
+}

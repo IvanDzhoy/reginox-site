@@ -11,12 +11,24 @@ LOGO = '<svg viewBox="%s" aria-hidden="true"><g id="wm" fill="currentColor">%s</
 LOGO_USE = '<svg viewBox="%s" aria-hidden="true"><use href="#wm"/></svg>' % LOGO_VB
 
 
+VET = False  # раздел для врачей: включает сборка, когда есть согласованные отзывы или случаи
+
+
 def nav_links(p):
-    return [('Линейка', p + '#liniya'), ('Как это работает', p + '#tehnologiya'), ('Как применять', p + '#primenenie'),
-            ('О нас', p + '#o-nas'), ('Вопросы', p + '#voprosy')]
+    return [('Линейка', p + '#liniya'), ('Как это работает', p + '#tehnologiya'), ('Как применять', p + '#primenenie')] + (
+        [('Врачам', 'vracham.html')] if VET else []) + [('О нас', p + '#o-nas'), ('Вопросы', p + '#voprosy')]
 
 
-def header(p):
+def back_row(href, crumbs, any_page=False):
+    """Строка "Назад" и крошки. any_page: возвращать на любую предыдущую страницу сайта, а не только на главную."""
+    sep = '<span aria-hidden="true">/</span>'
+    cr = sep.join(['<a href="index.html">Главная</a>'] + ['<a href="%s">%s</a>' % c if isinstance(c, tuple) else '<span aria-current="page">%s</span>' % c for c in crumbs])
+    return ('<div class="pnav wrap"><span class="pbslot"><a class="pback" href="%s" data-back%s aria-label="Назад, туда, откуда вы пришли"><span class="pbi" aria-hidden="true">'
+            '<svg viewBox="0 0 24 24"><path d="M19 12H6M11 6.5 5.5 12 11 17.5"/></svg></span><span>Назад</span></a></span>\n'
+            '  <nav class="crumbs" aria-label="Навигация">%s</nav></div>' % (href, '="any"' if any_page else '', cr))
+
+
+def header(p, skip='kupit'):
     links = ''.join('<a href="%s">%s</a>' % (h, t) for t, h in nav_links(p))
     if p:
         logo = '<a class="logo" href="index.html#liniya" data-back aria-label="REGINOX, назад на главную">%s</a>' % LOGO
@@ -25,7 +37,7 @@ def header(p):
     return ('<a class="skip" href="#%s">К содержанию</a>\n<header class="top%s" id="top">\n  %s\n  <nav class="nav" aria-label="Разделы">\n    %s\n'
             '    <a class="btn s sm" href="%s#partnery">Клиникам и партнерам</a><a class="btn p sm" href="%s#gde-kupit">Где купить</a>\n'
             '  </nav>\n  <button class="btn s sm menu-b" type="button" id="menuB" aria-expanded="false" aria-controls="mnav">Меню</button>\n</header>'
-            % ('kupit' if p else 'liniya', ' solid' if p else '', logo, links, p, p))
+            % (skip if p else 'liniya', ' solid' if p else '', logo, links, p, p))
 
 
 def menu(p):
@@ -62,7 +74,7 @@ def footer(p):
       </ul>
     </details>
     <div class="ft-bot">
-      <nav aria-label="Документы"><a href="#" data-doc="policy">Политика обработки персональных данных</a><a href="#" data-doc="consent">Согласие на обработку персональных данных</a><a href="#" data-ck>Настройки cookie</a></nav>
+      <nav aria-label="Документы"><a href="politika.html">Политика обработки персональных данных</a><a href="soglasie.html">Согласие на обработку персональных данных</a><a href="#" data-ck>Настройки cookie</a></nav>
       <div class="ft-end"><span>© <span data-year>2026</span> ООО «Стэм Реновацио»</span><a class="ft-made" href="mailto:cellar.design@proton.me" aria-label="design by CELLAR, написать студии: cellar.design@proton.me"><i>design by</i> <b>CELLAR</b></a></div>
     </div>
   </div>
@@ -70,7 +82,7 @@ def footer(p):
 
 
 COOKIE = ('<div class="ck" id="ck" role="region" aria-label="Файлы cookie"><p>Мы используем файлы cookie и Яндекс Метрику, чтобы сайт работал '
-          'и мы понимали, какие разделы полезны. Подробнее - в <a href="#" data-doc="policy">политике обработки персональных данных</a>.</p>'
+          'и мы понимали, какие разделы полезны. Подробнее - в <a href="politika.html#cookie">политике обработки персональных данных</a>.</p>'
           '<div class="ck-a"><button class="btn p sm" type="button" data-ck-v="all">Принять</button>'
           '<button class="btn s sm" type="button" data-ck-v="nec">Только необходимые</button></div></div>')
 

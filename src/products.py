@@ -1,5 +1,5 @@
 """Данные и разметка страниц средств."""
-from chrome import header, menu, footer, COOKIE, buybar
+from chrome import header, menu, footer, back_row, COOKIE, buybar
 
 OZON = 'https://ozon.ru/s/stem-renovatio'
 WB = 'https://www.wildberries.ru/seller/4154708'
@@ -131,8 +131,7 @@ def page_body(key):
     return '''%(header)s
 <main class="pp" id="main">
   <div class="ptop">
-  <div class="pnav wrap"><span class="pbslot"><a class="pback" href="index.html#liniya" data-back aria-label="Назад, на то место главной, откуда вы пришли"><span class="pbi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H6M11 6.5 5.5 12 11 17.5"/></svg></span><span>Назад</span></a></span>
-  <nav class="crumbs" aria-label="Навигация"><a href="index.html">Главная</a><span aria-hidden="true">/</span><a href="index.html#liniya">Линейка</a><span aria-hidden="true">/</span><span aria-current="page"><span class="cl">%(first)s </span>%(last)s</span></nav></div>
+  %(row)s
   <section class="phero wrap">
     <div class="pvis" data-rv><img src="%(img)s" alt="%(alt)s" width="1000" height="1000" fetchpriority="high">%(flag)s</div>
     <div class="pinfo">
@@ -171,5 +170,5 @@ def page_body(key):
 %(bar)s
 %(menu)s
 %(cookie)s
-<div class="toast" id="toast" role="status" aria-live="polite"></div>''' % dict(d, key=key, header=header('index.html'), menu=menu('index.html'), footer=footer('index.html'),
+<div class="toast" id="toast" role="status" aria-live="polite"></div>''' % dict(d, key=key, row=back_row('index.html#liniya', [('index.html#liniya', 'Линейка'), '<span class="cl">%s </span>%s' % (first, last)]), header=header('index.html'), menu=menu('index.html'), footer=footer('index.html'),
                   cookie=COOKIE, buy=buy, comps=comps, others=others, flag=flag, bar=bar, imp=imp, howl=howl, first=first, last=last, sub1=sub1, sub2=sub2)

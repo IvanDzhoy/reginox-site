@@ -513,3 +513,16 @@ html.still .hw-cv img,html.still .hw-core{animation:none}
  .pimg{aspect-ratio:16/10}
 }
 @media (max-width:359px){.gcount{display:none}}
+/* ссылка на раздел для врачей под отзывами с площадок */
+.vtz{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(28px,3vw,44px);padding:26px 28px;border-radius:24px;background:linear-gradient(100deg,#EBDFF2,#F6F1F4 62%);border:1px solid rgba(91,42,121,.14);color:var(--ink);text-decoration:none;transition:border-color .35s,box-shadow .5s var(--ease)}
+.vtz:hover{border-color:rgba(91,42,121,.36);box-shadow:0 30px 60px -46px rgba(36,19,43,.5)}
+.vtt{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 34px}
+.vtt .eye{margin:0}
+.vtt b{font-family:var(--fd);font-size:clamp(21px,1.9vw,28px);font-weight:500;line-height:1.15;letter-spacing:-.02em}
+.vtz .mi{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--purple);color:#fff;transition:transform .5s var(--ease)}
+.vtz .mi svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vtz:hover .mi{transform:translateX(4px)}
+@media (max-width:760px){.vtz{padding:20px 18px}.vtt{flex-direction:column}}
+/* пояснение под кнопкой заявки */
+.frn{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.frn a{color:var(--purple)}

@@ -1,6 +1,7 @@
-"""Сборка сайта Регинокс: python3 src/build.py [адрес сайта]
+"""Сборка сайта Регинокс: [VET=папка] python3 src/build.py [адрес сайта] [--draft]
 Берет разметку, стили и скрипты из src/, сжимает их (esbuild) и кладет готовые страницы в корень репозитория.
-Готовая страница - один файл html, рядом картинки и шрифты. С ключом --debug открывает переменные сцены для проверок."""
+Готовая страница - один файл html, рядом картинки и шрифты. С ключом --debug открывает переменные сцены для проверок.
+VET - папка с отзывами и случаями врачей (см. vet.py). --draft показывает и несогласованные записи: только для личного макета."""
 import html as H
 import json
 import os
@@ -11,15 +12,19 @@ import sys
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SRC)
+import chrome  # noqa: E402
+import vet  # noqa: E402
 from chrome import header, menu, footer, COOKIE, buybar  # noqa: E402
+from legal import DOCS, legal_body  # noqa: E402
 from products import PAGES, page_body  # noqa: E402
 
 DEBUG = '--debug' in sys.argv
+DRAFT = '--draft' in sys.argv
 OUT = os.environ.get('OUT', os.path.dirname(SRC))
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 URL = (args[0] if args else 'https://ivandzhoy.github.io/reginox-site').rstrip('/') + '/'
 INDEX = URL.startswith('https://reginox-ns.ru')  # поисковикам открыт только рабочий домен
-VER = '24'
+VER = '25'
 NB = '\u00a0'
 
 
@@ -72,12 +77,12 @@ def faq(body):
     return {'@type': 'FAQPage', 'mainEntity': out}
 
 
-def doc(file, title, desc, body, css, js, ld, og=None, cls='', intro=False, scripts='', preload=''):
+def doc(file, title, desc, body, css, js, ld, og=None, cls='', intro=False, scripts='', preload='', index=True):
     e = lambda s: H.escape(s, quote=True)  # noqa: E731
     page = URL + ('' if file == 'index.html' else file)
     head = ['<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
             '<title>%s</title>' % e(title), '<meta name="description" content="%s">' % e(desc)]
-    if not INDEX:
+    if not INDEX or not index:
         head.append('<meta name="robots" content="noindex, nofollow">')
     head += ['<link rel="canonical" href="%s">' % page, '<meta name="theme-color" content="%s">' % ('#190E1F' if intro else '#F1EEEA'), '<meta name="format-detection" content="telephone=no">',
              '<link rel="icon" href="icon.svg" type="image/svg+xml">', '<link rel="icon" href="icon-32.png" sizes="32x32">', '<link rel="apple-touch-icon" href="icon-180.png">',
@@ -87,7 +92,7 @@ def doc(file, title, desc, body, css, js, ld, og=None, cls='', intro=False, scri
              '<meta property="og:locale" content="ru_RU">', '<meta name="twitter:card" content="summary_large_image">']
     head += ['<link rel="preload" href="%s.woff2" as="font" type="font/woff2" crossorigin>' % f for f in ('onest-cyr', 'onest-lat', 'jbmono-cyr')]
     head.append(preload)
-    head += ['<style>%s</style>' % css, '<noscript><style>.hero *,.card,.cb>*,.lbR{opacity:1!important;transform:none!important}.intro,.buybar,.menu-b{display:none!important}.fin{opacity:1!important}html.intro-on .top{opacity:1!important}</style></noscript>',
+    head += ['<style>%s</style>' % css, '<noscript><style>.hero *,.card,.cb>*,.lbR{opacity:1!important;transform:none!important}.intro,.buybar,.menu-b,.vgate{display:none!important}#vbody[hidden]{display:block!important}.fin{opacity:1!important}html.intro-on .top{opacity:1!important}</style></noscript>',
              '<script type="application/ld+json">%s</script>' % json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False, separators=(',', ':'))]
     t = '<!DOCTYPE html>\n<html lang="ru"%s>\n<head>\n%s\n</head>\n<body%s>\n%s\n%s<script>%s</script>\n</body>\n</html>\n' % (
         ' class="intro-on"' if intro else '', '\n'.join(x for x in head if x), cls, typo(body), scripts, js)
@@ -100,8 +105,11 @@ def doc(file, title, desc, body, css, js, ld, og=None, cls='', intro=False, scri
 def main():
     base, shared, common = rd('css/base.css'), rd('css/shared.css'), rd('js/common.js')
     wrap = lambda code: code if DEBUG else '(() => {\n' + code + '\n})();'  # noqa: E731
+    assert not (DRAFT and os.path.samefile(OUT, os.path.dirname(SRC))), 'черновик собираем в отдельную папку (OUT), не в открытый репозиторий'
+    v = vet.load(DRAFT)
+    chrome.VET = bool(v)
     # главная
-    sec = rd('main.html')
+    sec = rd('main.html').replace('<!--VET-->', vet.teaser(v) if v else '')
     body = '\n'.join([header(''), sec, footer(''), buybar('#gde-kupit'), menu(''), COOKIE, '<div class="toast" id="toast" role="status" aria-live="polite"></div>'])
     hero = rd('js/hero.js').replace('/*SCENE*/', rd('data/scene.json')).replace('/*WM*/', rd('data/wordmark.json'))
     js = minify(wrap(common + hero + rd('js/main.js')), 'js')
@@ -118,6 +126,18 @@ def main():
         crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Главная', 'item': URL}, {'@type': 'ListItem', 'position': 2, 'name': 'Линейка', 'item': URL + '#liniya'},
                                                                 {'@type': 'ListItem', 'position': 3, 'name': d['name']}]}
         n[k + '.html'] = doc(k + '.html', d['title'], d['desc'], page_body(k), css, js, [ORG, crumbs], cls=' class="pp-body"')
+    # документы
+    css = minify(base + shared + rd('css/page.css') + rd('css/docs.css'), 'css')
+    for k, d in DOCS.items():
+        n[k + '.html'] = doc(k + '.html', d['title'], d['desc'], legal_body(k), css, js, [ORG], cls=' class="pp-body"')
+    # раздел для врачей: поисковикам закрыт, он для специалистов
+    if v:
+        css = minify(base + shared + rd('css/page.css') + rd('css/vet.css'), 'css')
+        n['vracham.html'] = doc('vracham.html', 'Ветеринарным врачам - Регинокс', 'Мнения ветеринарных врачей о средствах Регинокс и случаи из практики.', vet.vet_body(v), css, js, [ORG], cls=' class="pp-body"', index=False)
+        for f in vet.files(v):
+            shutil.copy(os.path.join(v['img'], f), OUT)
+    elif os.path.exists(os.path.join(OUT, 'vracham.html')):
+        os.remove(os.path.join(OUT, 'vracham.html'))
     open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\n' + ('Allow: /\n' if INDEX else 'Disallow: /\n'))
     print({k: round(v / 1024, 1) for k, v in n.items()}, 'КБ')
 

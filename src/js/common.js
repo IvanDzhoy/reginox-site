@@ -91,11 +91,17 @@ bokehBg($('.ft'), $('.ft-bgc'));
 
 /* подвал: год, правовая информация по сноске, документы */
 $$('[data-year]').forEach(e => { e.textContent = Math.max(2026, new Date().getFullYear()); });
-$$('[data-doc]').forEach(a => a.addEventListener('click', () => toast('Документ добавим перед запуском сайта')));
 $$('[data-goal]').forEach(a => a.addEventListener('click', () => goal(a.dataset.goal)));
 
 /* плашка cookie */
 const ck = $('#ck');
-$$('[data-ck-v]').forEach(b => b.addEventListener('click', () => { store.set(CK, b.dataset.ckV); ck.classList.remove('on'); loadYm(); }));
+$$('[data-ck-v]').forEach(b => b.addEventListener('click', () => {
+  const was = store.get(CK, null); store.set(CK, b.dataset.ckV); ck.classList.remove('on'); loadYm();
+  // согласие отозвано: убираем cookie Метрики и открываем страницу заново, уже без нее
+  if (was === 'all' && b.dataset.ckV !== 'all' && window.ym) {
+    document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => n.startsWith('_ym')).forEach(n => ['', location.hostname, '.' + location.hostname.split('.').slice(-2).join('.')].forEach(d => { document.cookie = n + '=;path=/;max-age=0' + (d ? ';domain=' + d : ''); }));
+    location.reload();
+  }
+}));
 $$('[data-ck]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ck.classList.add('on'); }));
 loadYm();

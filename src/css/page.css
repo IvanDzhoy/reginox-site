@@ -110,3 +110,5 @@
  .oct b{font-size:20px}
 }
 @media (max-width:760px){.cl{display:none}.psec{padding-top:56px;padding-bottom:56px}}
+/* пока открыто меню, кнопка "Назад" не лежит поверх него */
+html.menu-open .pback{opacity:0;pointer-events:none}
