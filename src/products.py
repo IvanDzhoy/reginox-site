@@ -138,7 +138,7 @@ def page_body(key):
     <div class="pinfo">
       <p class="eye">%(zone)s · %(form)s</p>
       <h1 class="ph1 split">%(name)s</h1>
-      <p class="psub" data-rv>%(sub1)s<span>%(sub2)s</span></p>
+      <p class="psub" data-rv>%(sub1)s <span>%(sub2)s</span></p>
       <p class="pdesc" data-rv style="--d:.08s">%(about)s</p>
       <div data-rv style="--d:.16s">%(buy)s</div>
     </div>
